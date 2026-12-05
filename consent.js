@@ -92,6 +92,17 @@
       doms.forEach(function (d) { document.cookie = n + "=; Max-Age=0; path=/" + (d ? "; domain=" + d : ""); });
     });
   }
+  // Выбор про рекламу передаём странице брони (другой поддомен — своё хранилище): ?ad=1 / ?ad=0
+  function passAds(e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (!a || a.hostname !== "book.spickibg.com") return;
+    var c = adsChoice();
+    if (c === null) return;
+    try { var u = new URL(a.href); u.searchParams.set("ad", c ? "1" : "0"); a.href = u.toString(); } catch (er) {}
+  }
+  document.addEventListener("click", passAds, true);
+  document.addEventListener("auxclick", passAds, true);
+
   function setAds(yes) {
     write(ADS_KEY, yes ? 1 : 0, yes ? ADS_YES_DAYS : ADS_NO_DAYS);
     if (yes) loadPixel();
