@@ -1,0 +1,35 @@
+# Пересобирает страницу «Табаки в Spički сейчас» (tabak/) из учёта остатков на book.spickibg.com.
+# Коммитит только если список вкусов изменился — иначе ничего не делает.
+name: Табаки в наличии
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/tobacco_build.py", ".github/workflows/tobacco.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: tobacco
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Собрать страницу
+        run: python3 tools/tobacco_build.py
+      - name: Опубликовать, если изменилось
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tabak sitemap.xml
+          if git diff --cached --quiet; then echo "Без изменений"; exit 0; fi
+          git commit -m "Табаки в наличии: обновление"
+          git pull --rebase origin main
+          git push origin HEAD:main

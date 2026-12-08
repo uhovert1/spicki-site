@@ -597,7 +597,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="wrap">
       <div class="sec-head"><p class="eyebrow" data-t="g.eyebrow">Hookah lounge in Vračar</p><h2 id="guide-title" data-t="g.h2">Hookah lounge in Belgrade: Spički in short</h2><p class="lead" data-t="g.lead">Spički is a hookah lounge and bar in central Belgrade, on quiet Mačvanska 10 in the Vračar district. People come here for shisha, dinner and games — and stay until closing.</p></div>
       <div class="guide-grid">
-        <div class="guide-i"><h3 data-t="g1.h">Hookah prepared by a hookah master</h3><p data-t="g1.p">At Spički every hookah is prepared by our hookah master: they pick the tobacco and strength for your group, watch the heat and change the coals on time — we run a dedicated timer system for that. Steel-stem hookahs with frosted vases and long mouthpieces.</p></div>
+        <div class="guide-i"><h3 data-t="g1.h">Hookah prepared by a hookah master</h3><p data-t="g1.p">At Spički every hookah is prepared by our hookah master: they pick the tobacco and strength for your group, watch the heat and change the coals on time — we run a dedicated timer system for that. Steel-stem hookahs with frosted vases and long mouthpieces.</p><p><a id="tabak-link" href="../tabak/" data-t="g1.tab">Which tobacco flavours we have now →</a></p></div>
         <div class="guide-i"><h3 data-t="g2.h">Where we are</h3><p data-t="g2.p">Mačvanska 10, Vračar — about a 5-minute walk from the Church of Saint Sava. Central Belgrade without the noise of the main streets: easy to reach on foot, by taxi or by bus.</p></div>
         <div class="guide-i"><h3 data-t="g3.h">More than hookah</h3><p data-t="g3.p">Our own kitchen — from tacos and tataki to beef stroganoff, with a three-course business lunch for 1,300 RSD on weekdays. Signature and classic cocktails, wine, craft beer, tea by the pot. Board games, two VIP tables with PlayStation 5 and a private Secret Room with five gaming PCs.</p></div>
         <div class="guide-i"><h3 data-t="g4.h">Prices, hours and booking</h3><p data-t="g4.p">The average bill is 1,500–4,000 RSD per person; we take cash and cards. Open daily from 12:00: Sunday to Thursday until 00:00, Friday and Saturday until 01:00. Book a table online — it's confirmed instantly — or message us on Instagram.</p></div>
@@ -823,6 +823,7 @@ const I18N = {
     "g.h2":"Nargila bar u Beogradu: ukratko o Spički",
     "g.lead":"Spički je nargila (shisha) bar i lounge u centru Beograda, u mirnoj Mačvanskoj 10 na Vračaru. Ovde se dolazi na nargilu, večeru, igre i ostaje do zatvaranja.",
     "g1.h":"Nargila koju sprema majstor",
+    "g1.tab":"Koji duvani su sada na stanju →",
     "g1.p":"Nargile u Spički sprema majstor: bira duvan i jačinu po meri vašeg društva, prati žar i na vreme menja ugljeve — za to imamo poseban sistem tajmera. Nargile sa čeličnom cevi, mat vazom i dugim muštiklom.",
     "g2.h":"Gde se nalazimo",
     "g2.p":"Mačvanska 10, Vračar — oko 5 minuta pešice od Hrama Svetog Save. Centar Beograda, ali bez buke glavnih ulica: lako se stiže peške, taksijem ili autobusom.",
@@ -902,6 +903,7 @@ const I18N = {
     "g.h2":"Hookah lounge in Belgrade: Spički in short",
     "g.lead":"Spički is a hookah lounge and bar in central Belgrade, on quiet Mačvanska 10 in the Vračar district. People come here for shisha, dinner and games — and stay until closing.",
     "g1.h":"Hookah prepared by a hookah master",
+    "g1.tab":"Which tobacco flavours we have now →",
     "g1.p":"At Spički every hookah is prepared by our hookah master: they pick the tobacco and strength for your group, watch the heat and change the coals on time — we run a dedicated timer system for that. Steel-stem hookahs with frosted vases and long mouthpieces.",
     "g2.h":"Where we are",
     "g2.p":"Mačvanska 10, Vračar — about a 5-minute walk from the Church of Saint Sava. Central Belgrade without the noise of the main streets: easy to reach on foot, by taxi or by bus.",
@@ -997,6 +999,7 @@ function renderArticles() {
     </a>`).join("");
 }
 function renderNews() {
+  const tl = $("tabak-link"); if (tl) tl.href = ROOT + ({ru:"tabak/", sr:"tabak/sr/", en:"tabak/en/"}[lang] || "tabak/");
   const n = SITE.news || [], box = $("news-block"); if (!box) return;
   box.hidden = !n.length; if (!n.length) return;
   const base = ROOT + ({ru:"news/", sr:"news/sr/", en:"news/en/"}[lang] || "news/");

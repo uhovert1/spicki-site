@@ -1,0 +1,23 @@
+/* Страница «Табаки в Spički сейчас» — поверх articles/article.css */
+.tb-stats{color:var(--cream-dim);margin:-4px 0 28px}
+.tb-stats b{color:var(--cream)}
+.tb-sec{margin:40px 0}
+.tb-sec h2{margin-bottom:6px}
+.tb-note{color:var(--cream-dim);margin:0 0 14px;font-size:.92rem}
+.tb-list,.tb-top{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:4px 24px}
+.tb-top{counter-reset:tb;grid-template-columns:1fr}
+.tb-top li{counter-increment:tb;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;padding:10px 14px;border:1px solid var(--char-3);border-radius:14px;background:var(--char-2)}
+.tb-top li::before{content:counter(tb);min-width:1.6em;font-weight:700;color:var(--flame)}
+.tb-list li{padding:6px 0;border-bottom:1px solid rgba(255,240,245,.06);line-height:1.4}
+.tb-name{font-weight:600}
+.tb-brand{color:var(--cream-dim)}
+.tb-ru{display:block;color:var(--cream-dim);font-size:.86rem}
+.tb-top .tb-ru{display:inline}
+.tb-badge{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;font-size:.72rem;font-weight:600;line-height:1.6;vertical-align:2px}
+.tb-new{background:var(--head);color:#fff}
+.tb-low{border:1px solid var(--cream-dim);color:var(--cream-dim)}
+.tb-brand-sec h3{margin:28px 0 8px;font-size:1.15rem}
+.tb-count{color:var(--cream-dim);font-weight:500;font-size:.9rem;margin-left:4px}
+.tb-search{width:100%;margin:6px 0 8px;padding:12px 16px;border-radius:14px;border:1px solid var(--char-3);background:var(--char-2);color:var(--cream);font:inherit}
+.tb-search:focus{outline:2px solid var(--flame);outline-offset:2px}
+.tb-none{color:var(--cream-dim)}

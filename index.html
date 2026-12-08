@@ -596,7 +596,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="wrap">
       <div class="sec-head"><p class="eyebrow" data-t="g.eyebrow">Кальянная на Врачаре</p><h2 id="guide-title" data-t="g.h2">Кальянная в Белграде: коротко о Spički</h2><p class="lead" data-t="g.lead">Spički — кальянная и лаунж-бар в центре Белграда, на тихой улице Mačvanska 10 в районе Врачар. Сюда приходят покурить кальян, поужинать, поиграть и остаться до закрытия.</p></div>
       <div class="guide-grid">
-        <div class="guide-i"><h3 data-t="g1.h">Кальян, который готовит мастер</h3><p data-t="g1.p">Кальяны в Spički собирает кальянный мастер: подбирает табак и крепость под вашу компанию, следит за жаром и вовремя меняет угли — для этого у нас работает отдельная система таймеров. Кальяны на стальной шахте с матовой колбой и длинным мундштуком.</p></div>
+        <div class="guide-i"><h3 data-t="g1.h">Кальян, который готовит мастер</h3><p data-t="g1.p">Кальяны в Spički собирает кальянный мастер: подбирает табак и крепость под вашу компанию, следит за жаром и вовремя меняет угли — для этого у нас работает отдельная система таймеров. Кальяны на стальной шахте с матовой колбой и длинным мундштуком.</p><p><a id="tabak-link" href="tabak/" data-t="g1.tab">Какие табаки есть сейчас →</a></p></div>
         <div class="guide-i"><h3 data-t="g2.h">Где мы находимся</h3><p data-t="g2.p">Mačvanska 10, Врачар — примерно 5 минут пешком от Храма Святого Саввы. Это центр Белграда, но без шума главных улиц: удобно добраться пешком, на такси или автобусе.</p></div>
         <div class="guide-i"><h3 data-t="g3.h">Не только кальян</h3><p data-t="g3.p">Своя кухня — от тако и татаки до бефстроганова, в будни бизнес-ланч из трёх блюд за 1 300 RSD. Авторские и классические коктейли, вино, крафтовое пиво, чай в чайнике. Настольные игры, два VIP-стола с PlayStation 5 и закрытая Secret Room с пятью игровыми ПК.</p></div>
         <div class="guide-i"><h3 data-t="g4.h">Чек, часы и бронь</h3><p data-t="g4.p">Средний чек — 1 500–4 000 RSD на человека, оплата наличными или картой. Открыты каждый день с 12:00: с воскресенья по четверг до 00:00, в пятницу и субботу до 01:00. Стол можно забронировать онлайн — бронь подтверждается сразу — или написать нам в Instagram.</p></div>
@@ -822,6 +822,7 @@ const I18N = {
     "g.h2":"Nargila bar u Beogradu: ukratko o Spički",
     "g.lead":"Spički je nargila (shisha) bar i lounge u centru Beograda, u mirnoj Mačvanskoj 10 na Vračaru. Ovde se dolazi na nargilu, večeru, igre i ostaje do zatvaranja.",
     "g1.h":"Nargila koju sprema majstor",
+    "g1.tab":"Koji duvani su sada na stanju →",
     "g1.p":"Nargile u Spički sprema majstor: bira duvan i jačinu po meri vašeg društva, prati žar i na vreme menja ugljeve — za to imamo poseban sistem tajmera. Nargile sa čeličnom cevi, mat vazom i dugim muštiklom.",
     "g2.h":"Gde se nalazimo",
     "g2.p":"Mačvanska 10, Vračar — oko 5 minuta pešice od Hrama Svetog Save. Centar Beograda, ali bez buke glavnih ulica: lako se stiže peške, taksijem ili autobusom.",
@@ -901,6 +902,7 @@ const I18N = {
     "g.h2":"Hookah lounge in Belgrade: Spički in short",
     "g.lead":"Spički is a hookah lounge and bar in central Belgrade, on quiet Mačvanska 10 in the Vračar district. People come here for shisha, dinner and games — and stay until closing.",
     "g1.h":"Hookah prepared by a hookah master",
+    "g1.tab":"Which tobacco flavours we have now →",
     "g1.p":"At Spički every hookah is prepared by our hookah master: they pick the tobacco and strength for your group, watch the heat and change the coals on time — we run a dedicated timer system for that. Steel-stem hookahs with frosted vases and long mouthpieces.",
     "g2.h":"Where we are",
     "g2.p":"Mačvanska 10, Vračar — about a 5-minute walk from the Church of Saint Sava. Central Belgrade without the noise of the main streets: easy to reach on foot, by taxi or by bus.",
@@ -996,6 +998,7 @@ function renderArticles() {
     </a>`).join("");
 }
 function renderNews() {
+  const tl = $("tabak-link"); if (tl) tl.href = ROOT + ({ru:"tabak/", sr:"tabak/sr/", en:"tabak/en/"}[lang] || "tabak/");
   const n = SITE.news || [], box = $("news-block"); if (!box) return;
   box.hidden = !n.length; if (!n.length) return;
   const base = ROOT + ({ru:"news/", sr:"news/sr/", en:"news/en/"}[lang] || "news/");
