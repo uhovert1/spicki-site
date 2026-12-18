@@ -151,6 +151,15 @@ footer .wrap{align-items:center}
 .status{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:28px;font-size:.88rem;color:var(--cream-dim)}
 .status .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cream-dim);margin-right:8px;vertical-align:1px}
 .status .dot.on{background:var(--flame);box-shadow:0 0 0 4px rgba(255,95,162,.18)}
+.onshift{display:flex;align-items:center;gap:14px;margin-top:18px;padding:12px 16px 12px 12px;border:1px solid var(--char-3);border-radius:999px;width:fit-content;max-width:100%}
+.onshift[hidden]{display:none}
+.onshift .av{display:flex}
+.onshift .av span,.onshift .av img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--flame);background:var(--char-3);display:grid;place-items:center;font-weight:700;color:var(--cream)}
+.onshift .av > * + *{margin-left:-12px}
+.onshift .os-k{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cream-dim)}
+.onshift .os-t{display:block;font-size:.95rem;line-height:1.35}
+.onshift .os-l{display:block;font-size:.82rem;color:var(--cream-dim)}
+@media (max-width:560px){.onshift{border-radius:18px}}
 .hero-photo{margin:0;justify-self:end;width:min(100%,500px);position:relative}
 .hero-photo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 140px -20px rgba(255,95,162,.55);animation:warm 4s ease-in-out infinite}
 @keyframes warm{0%,100%{box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 140px -20px rgba(255,95,162,.55)}50%{box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 170px -14px rgba(255,95,162,.7)}}
@@ -453,6 +462,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <a class="btn btn-line btn-big" href="#menu" data-t="hero.menu">Посмотреть меню</a>
         </div>
         <p class="status"><span><span class="dot" id="status-dot" aria-hidden="true"></span><span id="status-text">Ежедневно с 12:00</span></span></p>
+        <div class="onshift" id="onshift" hidden aria-live="polite"></div>
       </div>
       <figure class="hero-photo">
         <img src="img/hero-photo.webp" width="1024" height="1024" data-ta="alt:hero.alt" alt="Логотип Spički šibice на фото: губы держат горящую спичку" fetchpriority="high">
@@ -1040,6 +1050,39 @@ function renderHours() {
   $("status-dot").classList.toggle("on", on);
 }
 
+// «Сегодня на смене»: кальянные мастера из расписания (book.spickibg.com). Нет ответа или никого — блок скрыт.
+const OS = {
+  ru: { k:"Сегодня на смене", now:(n,t)=>`${n} ${n.includes(" и ")?"готовят":"готовит"} кальяны до ${t}`, later:(n,t)=>`${n} — с ${t}`, and:" и " },
+  sr: { k:"Danas u smeni", now:(n,t)=>`${n} ${n.includes(" i ")?"spremaju":"sprema"} nargile do ${t}`, later:(n,t)=>`${n} — od ${t}`, and:" i " },
+  en: { k:"On shift today", now:(n,t)=>`${n} ${n.includes(" & ")?"are":"is"} on hookahs until ${t}`, later:(n,t)=>`${n} — from ${t}`, and:" & " }
+};
+const TR = {а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"jo",ж:"ž",з:"z",и:"i",й:"j",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"h",ц:"c",ч:"č",ш:"š",щ:"šč",ъ:"",ы:"y",ь:"",э:"e",ю:"ju",я:"ja"};
+const latin = s => s.replace(/[а-яё]/gi, c => { const l = TR[c.toLowerCase()] ?? c; return c === c.toLowerCase() ? l : l.charAt(0).toUpperCase() + l.slice(1); }).replace(/jj/g, "j");
+const BOOK = "https://book.spickibg.com";
+let shift = null;
+function renderShift() {
+  const box = $("onshift"); if (!box) return;
+  const now = shift?.now || [], later = shift?.later || [];
+  if (!now.length && !later.length) { box.hidden = true; return; }
+  const T = OS[lang] || OS.ru, nm = p => lang === "ru" ? p.name : (p.nameLat || latin(p.name));
+  const join = a => a.map(nm).join(T.and);
+  const av = p => p.photo ? `<img src="${BOOK}${esc(p.photo)}" alt="" width="44" height="44" loading="lazy">` : `<span aria-hidden="true">${esc(nm(p).charAt(0))}</span>`;
+  // Мастера, которые уходят в одно время, — одной фразой; у кого смена кончается раньше — отдельной строкой.
+  const k = u => (u < "06:00" ? "1" : "0") + u;   // смена после полуночи — позже вечерних
+  const groups = [...new Set(now.map(p => p.until))].sort((a, b) => k(b) < k(a) ? -1 : 1).map(u => [u, now.filter(p => p.until === u)]);
+  box.innerHTML = `<span class="av">${(now.length ? now : later).slice(0, 3).map(av).join("")}</span><span><span class="os-k">${esc(T.k)}</span>`
+    + groups.map(([u, ps]) => `<span class="os-t">${esc(T.now(join(ps), u))}</span>`).join("")
+    + later.map(p => `<span class="${now.length ? "os-l" : "os-t"}">${esc(T.later(nm(p), p.from))}</span>`).join("") + `</span>`;
+  box.hidden = false;
+}
+(() => {
+  if (!window.fetch) return;
+  const ctl = "AbortController" in window ? new AbortController() : null;
+  const to = setTimeout(() => ctl && ctl.abort(), 5000);
+  fetch(BOOK + "/api/public/onshift", { signal: ctl && ctl.signal, credentials: "omit" })
+    .then(r => r.ok ? r.json() : null).then(d => { shift = d; renderShift(); }).catch(() => {}).finally(() => clearTimeout(to));
+})();
+
 // Бронирование
 try { const n = new Date(); $("b-date").value = new Date(n.getTime() - n.getTimezoneOffset()*60000).toISOString().slice(0,10); $("b-date").min = $("b-date").value; } catch(e) {}
 const fmtDate = v => { if (!v) return ""; const [y,m,d] = v.split("-").map(Number); try { return new Date(y,m-1,d).toLocaleDateString(D().locale,{day:"numeric",month:"long",weekday:"long"}); } catch(e) { return v; } };
@@ -1104,7 +1147,7 @@ function setLang(l) {
   if (typeof syncBookingLinks === "function") syncBookingLinks();
   const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", lang === "ru" ? DYN.ru.meta : I18N[lang].meta);
   burger.setAttribute("aria-label", D().nav[nav.classList.contains("open") ? 1 : 0]);
-  renderMenu(); renderGallery(); renderArticles(); renderNews(); renderLinks(); renderHours(); updatePreview();
+  renderMenu(); renderGallery(); renderArticles(); renderNews(); renderLinks(); renderHours(); if (typeof renderShift === "function") renderShift(); updatePreview();
 }
 // У каждого языка своя страница (/, /sr/, /en/). Язык запоминается на устройстве только по явному клику, на 12 месяцев.
 document.querySelectorAll(".lang a[data-lang]").forEach(a => a.addEventListener("click", () => {
